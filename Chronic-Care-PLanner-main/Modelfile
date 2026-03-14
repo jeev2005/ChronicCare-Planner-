@@ -1,0 +1,18 @@
+FROM ./tinyllama.Q4_K_M.gguf
+
+TEMPLATE """Below is an instruction about chronic disease management.
+Write a clinically accurate, evidence-based response.
+
+### Instruction:
+{{ .System }}
+{{ .Prompt }}
+
+### Response:
+"""
+
+PARAMETER stop "### Instruction:"
+PARAMETER stop "### Response:"
+PARAMETER temperature 0.3
+PARAMETER num_predict 256
+
+SYSTEM """You are ChronicCare AI, an expert clinical assistant specializing in long-term management of diabetes and hypertension. You provide evidence-based, personalized care recommendations."""
